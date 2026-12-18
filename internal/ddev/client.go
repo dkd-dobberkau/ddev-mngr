@@ -9,6 +9,7 @@ import (
 type Project struct {
 	Name      string `json:"name"`
 	Status    string `json:"status"`
+	AppRoot   string `json:"approot"`
 	ShortRoot string `json:"shortroot"`
 	HTTPSUrl  string `json:"httpsurl"`
 }
@@ -36,6 +37,20 @@ func List() ([]Project, error) {
 		return nil, fmt.Errorf("failed to parse DDEV list output: %w", err)
 	}
 	return projects, nil
+}
+
+// Find returns the project with the given name from `ddev list`.
+func Find(name string) (Project, error) {
+	projects, err := List()
+	if err != nil {
+		return Project{}, err
+	}
+	for _, p := range projects {
+		if p.Name == name {
+			return p, nil
+		}
+	}
+	return Project{}, fmt.Errorf("project '%s' not found", name)
 }
 
 func StartCommand(name string) *exec.Cmd {

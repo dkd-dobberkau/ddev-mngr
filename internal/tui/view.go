@@ -60,7 +60,18 @@ func (m Model) View() string {
 		b.WriteString("\n")
 	}
 
+	if p := m.projects[m.cursor]; p.ShortRoot != "" {
+		b.WriteString("\n")
+		b.WriteString(helpStyle.Render("📁 " + p.ShortRoot))
+		b.WriteString("\n")
+	}
+
 	b.WriteString("\n")
+
+	if m.info != "" {
+		b.WriteString(runningStyle.Render(m.info))
+		b.WriteString("\n")
+	}
 
 	if m.poweringOff {
 		b.WriteString(m.spinner.View() + " Stopping all projects...\n")
@@ -70,7 +81,7 @@ func (m Model) View() string {
 	}
 
 	b.WriteString("\n")
-	b.WriteString(helpStyle.Render("[↑↓/jk] Navigate  [Enter] Start/Stop  [o] Open  [p] Poweroff  [r] Refresh  [q] Quit"))
+	b.WriteString(helpStyle.Render("[↑↓/jk] Navigate  [Enter] Start/Stop  [o] Open  [c] cd (new tab)  [p] Poweroff  [r] Refresh  [q] Quit"))
 	b.WriteString("\n")
 
 	return b.String()

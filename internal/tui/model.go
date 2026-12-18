@@ -34,6 +34,7 @@ type Model struct {
 	confirmingPoweroff bool
 	spinner            spinner.Model
 	err                error
+	info               string
 }
 
 func NewModel() Model {

@@ -8,6 +8,7 @@ import (
 	"github.com/charmbracelet/bubbles/spinner"
 	tea "github.com/charmbracelet/bubbletea"
 	"github.com/dkd-dobberkau/ddev-mngr/internal/ddev"
+	"github.com/dkd-dobberkau/ddev-mngr/internal/terminal"
 )
 
 type projectsLoadedMsg struct {
@@ -21,6 +22,17 @@ type actionDoneMsg struct {
 
 type poweroffDoneMsg struct {
 	err error
+}
+
+type tabOpenedMsg struct {
+	dir string
+	err error
+}
+
+func openTab(dir string) tea.Cmd {
+	return func() tea.Msg {
+		return tabOpenedMsg{dir: dir, err: terminal.OpenTab(dir)}
+	}
 }
 
 func loadProjects() tea.Msg {
@@ -66,6 +78,7 @@ func (m Model) Update(msg tea.Msg) (tea.Model, tea.Cmd) {
 		if m.working || m.poweringOff {
 			return m, nil
 		}
+		m.info = ""
 
 		if m.confirmingPoweroff {
 			if msg.String() == "p" {
@@ -103,6 +116,10 @@ func (m Model) Update(msg tea.Msg) (tea.Model, tea.Cmd) {
 					openBrowser(p.HTTPSUrl)
 				}
 			}
+		case "c":
+			if len(m.projects) > 0 && m.projects[m.cursor].AppRoot != "" {
+				return m, openTab(m.projects[m.cursor].AppRoot)
+			}
 		case "r":
 			m.loading = true
 			return m, tea.Batch(m.spinner.Tick, loadProjects)
@@ -124,6 +141,12 @@ func (m Model) Update(msg tea.Msg) (tea.Model, tea.Cmd) {
 		m.err = msg.err
 		m.loading = true
 		return m, loadProjects
+
+	case tabOpenedMsg:
+		m.err = msg.err
+		if msg.err == nil {
+			m.info = "Opened new tab in " + msg.dir
+		}
 
 	case poweroffDoneMsg:
 		m.poweringOff = false

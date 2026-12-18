@@ -57,6 +57,8 @@ ddev-mngr list              # List all projects
 ddev-mngr start <name>      # Start a project
 ddev-mngr stop <name>       # Stop a project
 ddev-mngr status [name]     # Show status
+ddev-mngr cd <name>         # Show project directory and open it in a new terminal tab
+ddev-mngr cd -p <name>      # Only print the directory: cd "$(ddev-mngr cd -p <name>)"
 ```
 
 ## Keybindings
@@ -66,6 +68,9 @@ ddev-mngr status [name]     # Show status
 | Up/k | Move up |
 | Down/j | Move down |
 | Enter | Toggle start/stop |
+| o | Open project URL in browser |
+| c | Open project directory in a new terminal tab |
+| p | Poweroff all projects (press twice) |
 | r | Refresh list |
 | q/Esc | Quit |
 
